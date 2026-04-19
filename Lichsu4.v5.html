@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Sử - Địa 2025-2026</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; background-color: #f8f9fa; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #004a99; }
+        .question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin: 5px 0; padding: 8px; border: 1px solid #ddd; cursor: pointer; border-radius: 5px; }
+        .options li:hover { background: #f0f0f0; }
+        .correct { background: #d4edda !important; color: #155724; border-color: #c3e6cb !important; }
+        .wrong { background: #f8d7da !important; color: #721c24; border-color: #f5c6cb !important; }
+        .tl-section { background: #eef6ff; padding: 15px; border-radius: 5px; margin-top: 10px; }
+        .btn-check { display: block; width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 ĐỀ CƯƠNG ÔN TẬP SỬ - ĐỊA 2025-2026</h1>
+    
+    <h2>I. TRẮC NGHIỆM</h2>
+    <div id="tn-container"></div>
+
+    <h2>II. TỰ LUẬN</h2>
+    <div id="tl-container"></div>
+
+    <button class="btn-check" onclick="checkAll()">Kết thúc bài làm</button>
+</div>
+
+<script>
+    const tnQuestions = [
+        { q: "1. Tỉnh An Giang mới thuộc vùng nào?", a: ["Duyên hải miền Trung", "Tây Nguyên", "Đồng bằng Bắc Bộ", "Nam Bộ"], correct: 3 },
+        { q: "2. Các dân tộc chủ yếu của tỉnh An Giang mới là:", a: ["Ê-đê, Ba-na...", "Kinh, Thái...", "Kinh, Khmer, Chăm, Hoa", "Chăm, Thái..."], correct: 2 },
+        { q: "3. Đâu KHÔNG phải là hoạt động sản xuất ở An Giang?", a: ["Trồng lúa nước", "Làm ruộng bậc thang", "Đánh bắt thủy sản", "Du lịch biển đảo"], correct: 1 },
+        { q: "4. Đâu không phải là công trình kiến trúc trong khu di tích Đền Hùng?", a: ["Đền Thượng", "Đền Trung", "Lăng Vua Hùng", "Khu Thái học"], correct: 3 },
+        { q: "5. Ngày 10/3 ÂL hằng năm là lễ gì?", a: ["Lễ giỗ Hùng Vương", "Lễ giỗ Phan Thị Ràng", "Ngày giải phóng", "Lễ hội"], correct: 0 },
+        { q: "6. Truyền thuyết nào không liên quan đến thời Hùng Vương?", a: ["Con Rồng cháu Tiên", "Sơn Tinh, Thủy Tinh", "Thánh Gióng", "Trọng Thủy, Mị Châu"], correct: 3 },
+        { q: "7. Khu di tích Đền Hùng nằm ở tỉnh nào?", a: ["Hà Nội", "Phú Thọ", "Vĩnh Phúc", "Yên Bái"], correct: 1 },
+        { q: "8. Người Kinh thường có tập quán gì?", a: ["Du mục", "Sống nhà sàn", "Trồng lúa nước", "Sống nhà rông"], correct: 2 },
+        { q: "9. Đứng đầu nhà nước Văn Lang là ai?", a: ["Hùng Vương", "An Dương Vương", "Lạc hầu", "Lạc tướng"], correct: 0 },
+        { q: "10. Vị vua nào dời đô ra Đại La?", a: ["Vua Hùng", "Vua Quang Trung", "Vua Lý Thái Tổ", "Chủ tịch HCM"], correct: 2 },
+        { q: "11. Sự tích gắn liền Thăng Long - Hà Nội?", a: ["Sự tích Sọ Dừa", "Sự tích Hồ Gươm", "Sự tích Thánh Gióng", "Sự tích Trầu cau"], correct: 1 },
+        { q: "12. Trồng lúa nước là hoạt động sản xuất...", a: ["nông nghiệp", "thủ công", "công nghiệp", "dịch vụ"], correct: 0 },
+        { q: "13. Đặc điểm ĐB Sông Hồng: (Nối ý đúng)", a: ["Khí hậu: Nhiệt đới gió mùa", "Nghề thủ công: Chạm bạc...", "Dân tộc: Kinh", "Lễ hội: Hội Lim..."], correct: 0 },
+        { q: "14. Không phải đặc điểm địa hình Duyên hải miền Trung?", a: ["Phía tây là đồi núi", "Phía đông là ĐB hẹp", "Có dãy núi cao và đồ sộ", "Ven biển có cồn cát"], correct: 2 },
+        { q: "15. Tây Nguyên là vùng duy nhất...", a: ["Giáp Lào", "Không giáp biển", "Giáp hai quốc gia", "Giáp vùng khác"], correct: 1 },
+        { q: "16. Loại đất chủ yếu vùng Tây Nguyên?", a: ["Phù sa", "Phèn mặn", "Đất đỏ vàng", "Đất đỏ Bazan"], correct: 3 },
+        { q: "17. Dân tộc vùng Duyên hải miền Trung?", a: ["Kinh, Tày...", "Kinh, Chăm, Thái, Mường", "Mông, Thái...", "Gia-Rai, Ê-đê..."], correct: 1 },
+        { q: "18. Không phải hoạt động sản xuất vùng Duyên hải miền Trung?", a: ["Du lịch biển", "Đánh bắt thủy sản", "Khai thác than đá", "Giao thông vận tải"], correct: 2 },
+        { q: "19. Khí hậu vùng Tây Nguyên?", a: ["Hai mùa rõ rệt", "Mùa đông lạnh", "Bốn mùa mát", "Mưa quanh năm"], correct: 0 },
+        { q: "20. Cuộc phản công kinh thành Huế 1885?", a: ["Thể hiện tinh thần chiến đấu", "Muốn lật đổ phong kiến", "Bất mãn với triều Nguyễn", "Thắng lợi CM tháng 8"], correct: 0 },
+        { q: "21. Anh hùng Núp chống lại?", a: ["Thực dân Pháp", "Đế quốc Mỹ", "Đế quốc Nhật", "Phát xít Đức"], correct: 0 },
+        { q: "22. Khởi nghĩa N'Trang Lơng tiêu biểu cho?", a: ["Cần cù lao động", "Đấu tranh yêu nước", "Đoàn kết xây dựng", "Văn hóa cồng chiêng"], correct: 1 },
+        { q: "23. Lãnh đạo phong trào Đồng Khởi Bến Tre?", a: ["Trương Định", "Nguyễn Trung Trực", "Nguyễn Thị Định", "Nguyễn Thị Bình"], correct: 2 },
+        { q: "24. Trương Định được suy tôn?", a: ["Bình Tây Đại Nguyên soái", "Anh hùng dân tộc", "Anh hùng lực lượng", "Đại Nguyên soái"], correct: 0 },
+        { q: "25. 5/6/1911 sự kiện gì?", a: ["Bác Hồ ra đi tìm đường", "Pháp nổ súng", "Hai Bà Trưng", "Bác đọc Tuyên ngôn"], correct: 0 },
+        { q: "26. Nam Bộ giáp?", a: ["Vịnh Bắc Bộ", "Biển Đông và Vịnh Thái Lan", "Biển Đông và Vịnh Bắc Bộ", "Biển Đông và Đại Tây Dương"], correct: 1 },
+        { q: "27. Nam Bộ thích hợp cây?", a: ["Lúa mì", "Cà phê", "Lúa nước", "Cao su"], correct: 2 },
+        { q: "28. Đất thép thành đồng?", a: ["Địa đạo Củ Chi", "Hà Nội", "Quảng Trị", "Huế"], correct: 0 }
+    ];
+
+    const tlQuestions = [
+        { q: "Câu 1: Văn minh sông Hồng là gì?", a: "Nền văn minh đầu tiên của người Việt cổ, hình thành cách đây 2700 năm, tiêu biểu là nhà nước Văn Lang - Âu Lạc." },
+        { q: "Câu 2: Giới thiệu Văn Miếu - Quốc Tử Giám?", a: "Quần thể di tích lịch sử đặc biệt, trường đại học đầu tiên của Việt Nam, nơi thờ Khổng Tử và tôn vinh truyền thống hiếu học." },
+        { q: "Câu 3: Ý nghĩa sự kiện vua Bảo Đại thoái vị?", a: "Đánh dấu sự thắng lợi trọn vẹn của Cách mạng tháng Tám trên đất cố đô Huế." },
+        { q: "Câu 4: Vì sao Tây Nguyên giàu truyền thống yêu nước?", a: "Do đồng bào nơi đây đã anh dũng đứng lên chiến đấu chống thực dân Pháp, tiêu biểu như phong trào N'Trang Lơng, Đinh Núp..." },
+        { q: "Câu 5: Giới thiệu Kinh thành Huế?", a: "Tòa thành rộng lớn bên sông Hương, gồm Hoàng thành, Ngọ Môn, Điện Thái Hòa, hệ thống cung điện dành riêng cho vua và hoàng tộc." },
+        { q: "Câu 6: Ý nghĩa lễ hội cồng chiêng Tây Nguyên?", a: "Gắn liền đời sống từ lúc sinh ra đến khi mất, là tiếng nói gắn kết con người với thần linh, mỗi giai điệu mang ý nghĩa khác nhau." },
+        { q: "Câu 7: Vì sao Nam Bộ có sản lượng thủy sản lớn nhất?", a: "Nhờ hệ thống sông ngòi, kênh rạch dày đặc và vùng biển rộng lớn với nhiều ngư trường giàu hải sản." },
+        { q: "Câu 8: Vì sao TP.HCM là trung tâm kinh tế hàng đầu?", a: "Nơi tập trung nhiều khu công nghiệp lớn, khu công nghệ cao, nhiều ngân hàng và trung tâm tài chính lớn." }
+    ];
+
+    const tnContainer = document.getElementById('tn-container');
+    tnQuestions.forEach((item, index) => {
+        let options = item.a.map((opt, i) => `<li onclick="selectOption(this, ${i}, ${item.correct})">${opt}</li>`).join('');
+        tnContainer.innerHTML += `<div class="question"><p><strong>Câu ${index+1}:</strong> ${item.q}</p><ul class="options">${options}</ul></div>`;
+    });
+
+    function selectOption(el, selected, correct) {
+        if(el.parentElement.querySelector('.selected')) return;
+        el.classList.add('selected');
+        const list = el.parentElement.querySelectorAll('li');
+        list.forEach((li, i) => {
+            if(i === correct) li.classList.add('correct');
+            else if(i === selected && selected !== correct) li.classList.add('wrong');
+        });
+    }
+
+    const tlContainer = document.getElementById('tl-container');
+    tlQuestions.forEach((item, index) => {
+        tlContainer.innerHTML += `<div class="question tl-section">
+            <p><strong>Câu ${index+1}:</strong> ${item.q}</p>
+            <textarea style="width:100%; height:60px;" placeholder="Nhập câu trả lời của bạn..."></textarea>
+            <button onclick="this.nextElementSibling.style.display='block'">Xem gợi ý</button>
+            <div style="display:none; margin-top:10px; color:green; font-weight:bold;">Gợi ý: ${item.a}</div>
+        </div>`;
+    });
+
+    function checkAll() {
+        alert("Bạn đã hoàn thành bài làm! Hãy kiểm tra lại các đáp án đúng/sai.");
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
